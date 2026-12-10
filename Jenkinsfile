@@ -24,7 +24,7 @@ pipeline {
         stage('Static Verification') {
             steps {
                 echo '🔍 Checking Maven project layout rules...'
-                bat 'mvn validate'
+                sh 'mvn validate'
             }
         }
 
