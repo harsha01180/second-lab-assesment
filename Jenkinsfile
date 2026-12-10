@@ -31,7 +31,7 @@ pipeline {
         stage('Compilation & Automated Testing') {
             steps {
                 echo '⚙️ Compiling class layers and verifying test logic stability...'
-                 sh'mvn clean package'
+                 sh 'mvn clean package'
             }
             post {
                 always {
@@ -54,7 +54,7 @@ pipeline {
     stage('Docker Image Build') {
     steps {
         echo 'Building Docker Image...'
-        bat 'docker build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
+        sh 'docker build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
     }
 }
  
